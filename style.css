@@ -1,0 +1,45 @@
+@font-face{font-family:"Lilita One";src:url(./assets/fonts/lilita-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:800;src:url(./assets/fonts/nunito-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:900;src:url(./assets/fonts/nunito-latin-900-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--fondo:#141019;--panel:#221b2b;--borde:#43364f;--tinta:#fdf4e6;--suave:#bfb0c4;--acento:#ffc94d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:800 16px/1.35 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+
+/* El canvas siempre es 9:16: el marco toma el mayor tamaño que quepa */
+#escenario{flex:1;min-height:0;display:grid;place-items:center;padding:10px;container-type:size}
+#marco{position:relative;width:min(100cqw,56.25cqh);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#2b2017}
+#lienzo{display:block;width:100%;height:100%}
+#portada{position:absolute;inset:0;width:100%;border:0;border-radius:0;background:#14101966;color:#fff;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:24px;font-size:18px}
+#portada:disabled{opacity:1;background:#141019cc}
+#portada[hidden]{display:none}
+#portada-icono{width:88px;height:88px;border-radius:50%;background:var(--acento);display:grid;place-items:center}
+#portada-icono::after{content:"";margin-left:8px;border-left:30px solid #2b1a08;border-block:19px solid transparent}
+#portada:disabled #portada-icono{display:none}
+
+#controles{flex:none;width:100%;max-width:720px;margin:0 auto;padding:4px 12px 12px;display:grid;gap:8px}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tiempo{flex-wrap:nowrap}
+#barra{flex:1;min-width:0;height:32px;margin:0;accent-color:var(--acento)}
+#reloj{font-variant-numeric:tabular-nums;color:var(--suave);white-space:nowrap}
+button,select{font:inherit;color:var(--tinta);background:var(--panel);border:1px solid var(--borde);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+.fila button,.fila select{flex:1 1 auto}
+select{font-size:16px;min-width:0;max-width:100%}
+#btn-play{background:var(--acento);border-color:var(--acento);color:#2b1a08;min-width:88px}
+#btn-grabar.grabando{background:#d8344a;border-color:#d8344a}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #7fd1ff;outline-offset:2px}
+#estado{margin:0;color:var(--suave);font-size:14px;min-height:1.35em}
+#estado a{color:var(--acento)}
+
+/* Vista para el público: solo el video y su barra de progreso. Borra esta línea para ver otra vez los botones de producción */
+#reloj,#controles .fila:not(.tiempo),#estado{display:none}#lienzo{cursor:pointer}#controles{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#portada:not(:disabled){background:#14101940}
+
+/* Calibrador (?calibrar) */
+#calibrador{position:fixed;inset:0;background:var(--fondo);overflow:auto;padding:12px;z-index:5}
+#calibrador div{position:relative;width:max-content;touch-action:none;cursor:crosshair}
+#calibrador img{display:block;max-width:calc(100vw - 24px);user-select:none;pointer-events:none}
+#calibrador i{position:absolute;border:2px solid var(--acento);background:#ffc94d33}
+#calibrador pre{white-space:pre-wrap;user-select:all;background:var(--panel);padding:12px;border-radius:10px}
+@media(max-width:600px){#controles{padding:0 10px 8px;gap:6px}.fila button,.fila select{padding:0 10px;font-size:15px}#sel-escena{flex-basis:30%;font-size:16px}}

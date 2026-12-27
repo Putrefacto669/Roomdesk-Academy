@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" data-episodio="3">
+<head>
+<meta charset="utf-8">
+<!-- Fuerza HTTPS al publicar; en tu compu (localhost o red local) no hace nada -->
+<script>if(location.protocol==='http:'&&!/^(localhost$|127\.|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.(local|localhost)$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
+<title>RoomDesk Academy: Episodio 003</title>
+<meta name="claude:search" content="Cortometraje animado vertical 9:16 de RoomDesk Academy, estilo anime chibi 2.5D hecho con Three.js y GSAP. Un yeti recepcionista, con ayuda de un pingüino, se enreda con dos huéspedes a la vez y aprende a leer los movimientos del día. Incluye reproducir, pausa, selector de escenas, voces en español o inglés, subtítulos en español y grabación de video.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./style.css">
+<!-- Versiones fijas: si las cambias, prueba el episodio completo otra vez -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "gsap":  "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+} }
+</script>
+</head>
+<body>
+<main id="escenario">
+  <div id="marco">
+    <canvas id="lienzo" width="1080" height="1920" aria-label="Episodio animado"></canvas>
+    <button id="portada" type="button" disabled>
+      <span id="portada-icono" aria-hidden="true"></span>
+      <span id="portada-texto">Cargando…</span>
+    </button>
+  </div>
+</main>
+
+<section id="controles" aria-label="Controles de producción">
+  <div class="fila tiempo">
+    <input id="barra" type="range" min="0" max="92" step="0.01" value="0" aria-label="Línea de tiempo">
+    <output id="reloj">00:00 / 01:32</output>
+  </div>
+  <div class="fila">
+    <button id="btn-play" type="button" disabled>Play</button>
+    <button id="btn-reiniciar" type="button" disabled>Reiniciar</button>
+    <select id="sel-episodio" aria-label="Episodio" autocomplete="off" onchange="location.href=this.value"><option value="./episodio1.html">Ep. 1: ¡Un día complicado en recepción!</option><option value="./episodio2.html">Ep. 2: ¡Esa habitación no está lista!</option><option value="./episodio3.html" selected>Ep. 3: ¡Hora pico en recepción!</option><option value="./episodio4.html">Ep. 4: ¿Y cuánto era del café?</option><option value="./episodio5.html">Ep. 5: ¿Booking, Airbnb o directo?</option><option value="./episodio6.html">Ep. 6: ¿Dónde quedó ese huésped?</option><option value="./episodio7.html">Ep. 7: ¡El cierre del mes!</option></select>
+    <select id="sel-escena" aria-label="Escena"></select>
+    <select id="sel-idioma" aria-label="Idioma de las voces"><option value="es">Voces: español</option><option value="en">Voces: inglés</option></select>
+    <button id="btn-grabar" type="button" disabled>Grabar video (.webm)</button>
+  </div>
+  <p id="estado" role="status"></p>
+</section>
+
+<script>
+  // Los ES Modules y las texturas no cargan con doble clic (file://): avisar en vez de quedarse en negro.
+  if (location.protocol === 'file:') document.getElementById('portada-texto').textContent =
+    'Abre el proyecto con un servidor local: npx serve';
+</script>
+<script type="module" src="./motor.js"></script>
+</body>
+</html>
